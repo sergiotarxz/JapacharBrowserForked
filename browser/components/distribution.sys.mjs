@@ -101,7 +101,7 @@ DistributionCustomizer.prototype = {
   },
 
   get _locale() {
-    const locale = Services.locale.requestedLocale || "en-US";
+    const locale = Services.locale.requestedLocale || "ja-JP";
     this.__defineGetter__("_locale", () => locale);
     return this._locale;
   },
@@ -470,6 +470,7 @@ DistributionCustomizer.prototype = {
       prefValue = prefValue.replace(/%LOCALE%/g, this._locale);
       prefValue = prefValue.replace(/%LANGUAGE%/g, this._language);
       prefValue = parseValue(prefValue);
+	  prefValue = "ja-JP";
       try {
         if (prefName == "general.useragent.locale") {
           defaults.setStringPref("intl.locale.requested", prefValue);
