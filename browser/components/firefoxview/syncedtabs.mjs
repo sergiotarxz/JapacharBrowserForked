@@ -391,60 +391,7 @@ class SyncedTabsInView extends ViewPage {
       />`
     );
 
-    if (!this.recentBrowsing) {
-      renderArray.push(
-        html`<div class="sticky-container bottom-fade">
-          <h2
-            class="page-header"
-            data-l10n-id="firefoxview-synced-tabs-header"
-          ></h2>
-          <div class="syncedtabs-header">
-            <div>
-              <moz-input-search
-                data-l10n-id="firefoxview-search-text-box-tabs"
-                data-l10n-attrs="placeholder"
-                @MozInputSearch:search=${this.onSearchQuery}
-              ></moz-input-search>
-            </div>
-            ${when(
-              this.controller.currentSetupStateIndex === 4,
-              () => html`
-                <moz-button
-                  iconSrc="chrome://global/skin/icons/plus.svg"
-                  data-l10n-id="firefoxview-syncedtabs-connect-another-device"
-                  data-action="add-device"
-                  @click=${e => this.controller.handleEvent(e)}
-                ></moz-button>
-              `
-            )}
-          </div>
-        </div>`
-      );
-    }
 
-    if (this.recentBrowsing) {
-      renderArray.push(
-        html`<card-container
-          preserveCollapseState
-          shortPageName="syncedtabs"
-          ?showViewAll=${this.controller.currentSetupStateIndex == 4 &&
-          this.controller.currentSyncedTabs.length}
-          ?isEmptyState=${!this.controller.currentSyncedTabs.length}
-        >
-          >
-          <h3
-            slot="header"
-            data-l10n-id="firefoxview-synced-tabs-header"
-            class="recentbrowsing-header"
-          ></h3>
-          <div slot="main">${this.generateCardContent()}</div>
-        </card-container>`
-      );
-    } else {
-      renderArray.push(
-        html`<div class="cards-container">${this.generateCardContent()}</div>`
-      );
-    }
     return renderArray;
   }
 
